@@ -1,6 +1,6 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
+import passportLocalMongoose from "passport-local-mongoose";
 const Schema = mongoose.Schema;
-const passportLocalMongoose = require("passport-local-mongoose")
 
 const userSchema = new Schema({
     email: {
@@ -8,10 +8,6 @@ const userSchema = new Schema({
         required: true,
         unique: true
     },
-    // password: {
-    //     type: String,
-    //     required: true
-    // },
     fullName: {
         type: String,
         required: true
@@ -22,25 +18,7 @@ const userSchema = new Schema({
     }
 
 });
-//password hashing
-// userSchema.pre("save",async function(next) {
-//     if(!this.isModified("password")) return next();
-//     try {
-//         const salt = await bcrypt.genSalt(10);
-//         this.password = await bcrypt.hash(this.password,salt);
-//         next();
-//     } catch (error) {
-//         next(error)
-//     } 
-// })
-
-// userSchema.methods.matchPassword = async function(enterpass) {
-//     const isPasswordCorrect = await bcrypt.compare(enterpass,this.password);
-//     return isPasswordCorrect;
-// }
-userSchema.plugin(passportLocalMongoose);
+userSchema.plugin(passportLocalMongoose, { usernameField: 'email' });
 
 const User = mongoose.model("User",userSchema);
-
-// module.exports = mongoose.model("User" , userSchema);
 export default User;
